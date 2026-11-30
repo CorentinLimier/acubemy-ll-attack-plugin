@@ -1,5 +1,5 @@
 import { COLORS, applyMove, toHostFrame } from "./cube.js";
-import { Attack, MODES, isResetGesture } from "./attack.js";
+import { Attack, MODES, isResetGesture, readOrder } from "./attack.js";
 import { DIAGRAMS } from "./diagram.js";
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,8 @@ function fmt(ms) {
 // ---- rendering ------------------------------------------------------------
 
 let sortable = null; // SortableJS instance, once loaded
-const canReorder = () => sortable !== null && (attack.phase === "waiting" || attack.phase === "armed");
+const beforeStart = () => attack.phase === "waiting" || attack.phase === "armed";
+const canReorder = () => sortable !== null && beforeStart();
 
 function pendingRow(name, reorder) {
   const tr = document.createElement("tr");
@@ -90,6 +91,7 @@ function renderTable() {
   flashLatest = false;
   $("progress").textContent = `${attack.results.length} / ${attack.mode.names.length}`;
   renderHeader();
+  renderOrderField();
 }
 
 // Click a header: sort by it (A to Z / fastest first), or flip the direction.
@@ -116,6 +118,7 @@ import("sortablejs")
       scrollSensitivity: 80, // the sticky header covers the top of the list
       onEnd() {
         attack.order = [...$("rows").querySelectorAll("tr.pending")].map((r) => r.dataset.name);
+        renderOrderField();
       },
     });
     renderTable();
@@ -135,6 +138,32 @@ $("rows").addEventListener("keydown", (e) => {
   [order[i], order[j]] = [order[j], order[i]];
   renderTable();
   $("rows").querySelector(`tr[data-name="${name}"] .handle`).focus();
+});
+
+// The order as text, live both ways: dragging updates it, typing in it
+// reorders the table. The sandbox has no storage, so this is how the player
+// keeps an order: copy it, and paste it back next time.
+const ORDER_HINT = "Your order: copy it to keep it, paste it to get it back";
+
+function renderOrderField(force = false) {
+  const field = $("order");
+  field.readOnly = !beforeStart();
+  if (document.activeElement === field && !force) return; // don't rewrite what the player is typing
+  field.value = attack.order.join(" ");
+  field.classList.remove("warn");
+  field.title = ORDER_HINT;
+}
+
+$("order").addEventListener("input", (e) => {
+  const { order, unknown } = readOrder(e.target.value, attack.mode.names);
+  attack.order = order;
+  e.target.classList.toggle("warn", unknown.length > 0);
+  e.target.title = unknown.length ? `Not a ${attack.mode.title} case: ${unknown.join(" ")}` : ORDER_HINT;
+  renderTable();
+});
+$("order").addEventListener("blur", () => renderOrderField(true)); // show the full order
+$("order").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") e.target.blur();
 });
 
 function defaultStatus() {
@@ -167,7 +196,7 @@ const tabs = new Map(
     tab.addEventListener("click", () => {
       if (mode === attack.mode) return;
       restart(mode);
-      $("rows").closest(".table").scrollTop = 0;
+      $("rows").closest(".scroll").scrollTop = 0;
     });
     return [mode, tab];
   })

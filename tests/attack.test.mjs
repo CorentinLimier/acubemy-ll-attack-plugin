@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SOLVED, applyAlg, applyMove, toHostFrame } from "../cube.js";
 import { OLL_ALGS, PLL_ALGS as ALGS, alg, faceTurns } from "./algs.mjs";
-import { Attack, MODES, isResetGesture } from "../attack.js";
+import { Attack, MODES, isResetGesture, readOrder } from "../attack.js";
 
 // What acubemy sends: quarter turns only, so "R2" arrives as "R R".
 function quarterTurns(alg) {
@@ -257,4 +257,16 @@ test("reset gesture: U4 or D4 in one direction, within 2 seconds", () => {
   assert.ok(!isResetGesture(moves(["U", "U", "U'", "U"]))); // mixed directions
   assert.ok(!isResetGesture(moves(["R", "R", "R", "R"]))); // other faces
   assert.ok(!isResetGesture(moves(["U", "U", "U", "U"], 1000))); // 3 s: too slow
+});
+
+test("order field: the cases it names first, then the others in their usual order", () => {
+  const names = MODES.PLL.names;
+  const full = [...names].reverse();
+  assert.deepEqual(readOrder(full.join(" "), names), { order: full, unknown: [] });
+  assert.deepEqual(readOrder("", names), { order: names, unknown: [] });
+  // Any case, commas, repeats; unknown words are reported and skipped.
+  const { order, unknown } = readOrder(" t, aA  T Xy", names);
+  assert.deepEqual(order, ["T", "Aa", ...names.filter((n) => n !== "T" && n !== "Aa")]);
+  assert.deepEqual(unknown, ["Xy"]);
+  assert.deepEqual(readOrder("18 7 8", MODES.OLL.names).order.slice(0, 4), ["18", "7", "8", "1"]);
 });

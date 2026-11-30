@@ -3,7 +3,7 @@
   "id": "ll-time-attack",
   "name": "LL Time Attack",
   "author": "Corentin Limier",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Do all 21 PLLs or all 57 OLLs in any order: each one is detected automatically and timed",
   "entry": "index.html",
   "permissions": ["moves", "gyro", "state"]

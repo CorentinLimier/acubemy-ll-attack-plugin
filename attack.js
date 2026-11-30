@@ -135,6 +135,23 @@ export class Attack {
   }
 }
 
+/**
+ * A planned order written as text, as the order field shows it ("T Aa Ja";
+ * any case, spaces or commas): the cases it names, then the others in their
+ * usual order. Words that name no case are returned in `unknown`.
+ */
+export function readOrder(text, names) {
+  const byWord = new Map(names.map((name) => [name.toLowerCase(), name]));
+  const listed = new Set();
+  const unknown = [];
+  for (const word of text.split(/[\s,]+/).filter(Boolean)) {
+    const name = byWord.get(word.toLowerCase());
+    if (name) listed.add(name);
+    else unknown.push(word);
+  }
+  return { order: [...listed, ...names.filter((name) => !listed.has(name))], unknown };
+}
+
 // acubemy resets the gyro or the cube state when the same U or D quarter turn
 // is done four times in a row (U4, D4). The plugin restarts the attack on it.
 const RESET_GESTURE_MS = 2000; // the four turns must be this quick
