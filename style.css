@@ -16,12 +16,17 @@ main { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 0 16px 16px; b
 #status.warn { color: #ffb347; }
 .muted { margin: 0; opacity: .65; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+#order { box-sizing: border-box; width: 100%; flex: none; font: 13px/1 ui-monospace, "SF Mono", Menlo, monospace; padding: 8px 12px; border: 1px solid #3a3e48; border-radius: 999px; background: #1c1f25; color: #eee; text-overflow: ellipsis; }
+#order:focus { outline: none; border-color: #ff8a00; }
+#order:read-only { opacity: .5; }
+#order.warn { border-color: #ffb347; color: #ffb347; }
 button { font: inherit; font-size: 14px; padding: 8px 16px; border: 1px solid #3a3e48; border-radius: 999px; background: #23262e; color: #eee; cursor: pointer; }
 button:hover { background: #2d313b; }
 button.primary { background: #ff8a00; border-color: #ff8a00; color: #fff; }
 button.primary:hover { background: #ff9d2e; }
 
-.table { flex: 0 0 380px; overflow-y: auto; }
+.table { flex: 0 0 380px; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.table .scroll { flex: 1; min-height: 0; overflow-y: auto; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
 th { position: sticky; top: 0; z-index: 1; background: #16181d; text-align: left; font-weight: 600; opacity: .7; padding: 6px 8px; border-bottom: 1px solid #2d313b; }
 td { padding: 3px 8px; border-bottom: 1px solid #22252c; }
@@ -77,17 +82,17 @@ tr.dragging td:first-child { box-shadow: inset 3px 0 0 #ff8a00; }
   tr.latest.flash td { animation: none; }
 }
 
-/* Phones: the page fits the screen. The table keeps room for its header and
-   the first two cases with their picture, and scrolls; the cube gets what is
-   left. On short screens the pictures shrink with the cube, never bigger than
-   it: the rest of the page (tabs, texts, buttons, table header) takes about
-   280px, the rest is the cube's area plus two rows (picture + 7px), and a
+/* Phones: the page fits the screen. The table keeps room for the order field
+   (33px + 8px gap), its header (34px) and the first two cases with their
+   picture, and scrolls; the cube gets what is left. On short screens the
+   pictures shrink with the cube, never bigger than it: the rest of the page
+   (tabs, texts, buttons, order field, table header) takes about 320px, the rest is the cube's area plus two rows (picture + 7px), and a
    picture is kept at 0.3 x (that - 14px), about 80% of the cube's area. */
 @media (max-width: 640px) {
-  body { --pic: clamp(40px, (100dvh - 292px) * 0.3, 104px); }
+  body { --pic: clamp(40px, (100dvh - 333px) * 0.3, 104px); }
   main { flex-direction: column; gap: 8px; }
   .play { flex: 0 1 auto; min-height: 0; gap: 4px; }
   .stage { flex: 1 1 300px; min-height: 0; }
-  .table { flex: 1 0 calc(34px + 2 * (var(--pic) + 7px)); }
+  .table { flex: 1 0 calc(75px + 2 * (var(--pic) + 7px)); }
   #timer { font-size: 44px; }
 }

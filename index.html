@@ -33,17 +33,20 @@
       </div>
     </section>
     <section class="table">
-      <table>
-        <thead>
-          <tr>
-            <th><button class="sort" data-key="split" data-no-arrow disabled>#</button></th>
-            <th colspan="2"><button class="sort" id="case-header" data-key="name" disabled>PLL</button></th>
-            <th class="time"><button class="sort" data-key="caseTime" disabled>Case</button></th>
-            <th class="time"><button class="sort" data-key="split" disabled>Total</button></th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
+      <input id="order" aria-label="Planned order" spellcheck="false" autocomplete="off" autocapitalize="off" />
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><button class="sort" data-key="split" data-no-arrow disabled>#</button></th>
+              <th colspan="2"><button class="sort" id="case-header" data-key="name" disabled>PLL</button></th>
+              <th class="time"><button class="sort" data-key="caseTime" disabled>Case</button></th>
+              <th class="time"><button class="sort" data-key="split" disabled>Total</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
     </section>
   </main>
   <script type="module" src="main.js"></script>

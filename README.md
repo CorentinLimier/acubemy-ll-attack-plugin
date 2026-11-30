@@ -10,8 +10,13 @@ attack starts you can drag them (⠿) into the order you plan to do them in
 (each attack keeps its own order).
 Done cases move below, without their picture, with the time of the case and the
 running total; the first one done is at the bottom, so the full table fits on
-screen at the end (for PLL). The order is kept until the plugin is closed
-(plugins have no storage). Once all cases are done, click a column header
+screen at the end (for PLL).
+
+The field above the table shows the order as text (`T Aa Jb …`, `18 7 8 …`),
+live: dragging updates it, and typing in it reorders the table (the cases you
+name first, the others after them). Plugins have no storage, so the order is
+lost when the plugin is closed: copy the field to keep it, and paste it back
+next time. Once all cases are done, click a column header
 (PLL / OLL, Case, Total) to sort the results; click it again to reverse.
 
 ## How it works
